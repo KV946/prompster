@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prompster – Free Prompt Optimizer & Creator Tools</title>
+
+<meta name="description" content="Prompster is a free toolbox with prompt optimizer, YouTube title generator, Instagram bio generator, hashtag generator and creative idea tools.">
+
+<meta name="keywords" content="prompt optimizer, prompt generator, youtube title generator, instagram bio generator, hashtag generator, ai prompt tools">
+
+<meta name="author" content="Prompster">
+
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f0f0f;
+color:white;
+margin:0;
+}
+
+header{
+background:linear-gradient(90deg,#00d4ff,#6a5cff);
+padding:25px;
+text-align:center;
+}
+
+header h1{
+margin:0;
+font-size:36px;
+letter-spacing:2px;
+}
+
+header p{
+opacity:0.9;
+}
+
+.container{
+width:90%;
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:#1a1a1a;
+padding:18px;
+border-radius:12px;
+border:1px solid #222;
+}
+
+textarea,input{
+width:100%;
+padding:10px;
+margin-top:8px;
+border:none;
+border-radius:6px;
+background:#222;
+color:white;
+}
+
+button{
+background:#00d4ff;
+border:none;
+padding:10px;
+border-radius:6px;
+margin-top:10px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.result{
+margin-top:10px;
+background:#111;
+padding:10px;
+border-radius:6px;
+white-space:pre-line;
+}
+
+.copy{
+background:#444;
+}
+
+footer{
+text-align:center;
+padding:20px;
+opacity:0.6;
+font-size:14px;
+}
+
+.about{
+margin-top:40px;
+opacity:0.85;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<h1>PROMPSTER</h1>
+<p>Free prompt optimizer and creator tools</p>
+</header>
+
+<div class="container">
+
+<div class="grid">
+
+<div class="card">
+<h3>Prompt Optimizer</h3>
+<textarea id="promptInput" placeholder="Enter your prompt"></textarea>
+<button onclick="optimizePrompt()">Optimize</button>
+<div class="result" id="promptResult"></div>
+<button class="copy" onclick="copyText('promptResult')">Copy</button>
+</div>
+
+<div class="card">
+<h3>Random Prompt Generator</h3>
+<button onclick="randomPrompt()">Generate</button>
+<div class="result" id="randomPromptResult"></div>
+<button class="copy" onclick="copyText('randomPromptResult')">Copy</button>
+</div>
+
+<div class="card">
+<h3>YouTube Title Generator</h3>
+<input id="ytTopic" placeholder="Video topic">
+<button onclick="generateTitle()">Generate</button>
+<div class="result" id="titleResult"></div>
+<button class="copy" onclick="copyText('titleResult')">Copy</button>
+</div>
+
+<div class="card">
+<h3>Instagram Bio Generator</h3>
+<input id="bioInput" placeholder="Describe yourself">
+<button onclick="generateBio()">Generate</button>
+<div class="result" id="bioResult"></div>
+<button class="copy" onclick="copyText('bioResult')">Copy</button>
+</div>
+
+<div class="card">
+<h3>Gamer Username Generator</h3>
+<button onclick="generateUsername()">Generate</button>
+<div class="result" id="userResult"></div>
+<button class="copy" onclick="copyText('userResult')">Copy</button>
+</div>
+
+<div class="card">
+<h3>Hashtag Generator</h3>
+<input id="tagInput" placeholder="Topic">
+<button onclick="generateTags()">Generate</button>
+<div class="result" id="tagResult"></div>
+<button class="copy" onclick="copyText('tagResult')">Copy</button>
+</div>
+
+<div class="card">
+<h3>Random Story Idea</h3>
+<button onclick="storyIdea()">Generate</button>
+<div class="result" id="storyResult"></div>
+<button class="copy" onclick="copyText('storyResult')">Copy</button>
+</div>
+
+</div>
+
+<section class="about">
+
+<h2>About Prompster</h2>
+
+<p>
+Prompster is a free online toolbox that helps creators, gamers and students generate prompts,
+video titles, bios, hashtags and creative ideas instantly. The tools are simple, fast and work
+directly in your browser without login or downloads.
+</p>
+
+<p>
+Use Prompster to brainstorm content ideas, improve prompts for AI tools, create gamer usernames,
+or generate creative writing inspiration.
+</p>
+
+</section>
+
+</div>
+
+<footer>
+PROMPSTER • Free creator toolbox • Built for fun
+</footer>
+
+<script>
+
+function copyText(id){
+let text=document.getElementById(id).innerText
+navigator.clipboard.writeText(text)
+}
+
+function optimizePrompt(){
+
+let text=document.getElementById("promptInput").value
+
+let professional=
+"STYLE 1 — PROFESSIONAL\n\n"+
+"You are an expert assistant.\n"+
+"Task: "+text+"\n\n"+
+"• Structured explanation\n"+
+"• Logical steps\n"+
+"• Include examples"
+
+let creative=
+"STYLE 2 — CREATIVE\n\n"+
+"You are a creative thinker.\n"+
+"Task: "+text+"\n\n"+
+"• Use vivid language\n"+
+"• Think outside the box\n"+
+"• Make it engaging"
+
+let detailed=
+"STYLE 3 — DETAILED\n\n"+
+"You are an expert teacher.\n"+
+"Explain: "+text+"\n\n"+
+"• Step-by-step explanation\n"+
+"• Beginner friendly\n"+
+"• Practical examples"
+
+document.getElementById("promptResult").innerText =
+professional+"\n\n-----\n\n"+creative+"\n\n-----\n\n"+detailed
+
+}
+
+function randomPrompt(){
+
+let prompts=[
+"Write a story about a hacker discovering a secret AI",
+"Create a YouTube script about productivity",
+"Explain how to start an online business",
+"Write a motivational speech for students",
+"Create a fantasy world with unique creatures",
+"Explain a complex topic in simple terms"
+]
+
+document.getElementById("randomPromptResult").innerText =
+prompts[Math.floor(Math.random()*prompts.length)]
+
+}
+
+function generateTitle(){
+
+let topic=document.getElementById("ytTopic").value
+
+let titles=[
+"10 Things You Didn't Know About "+topic,
+"The Truth About "+topic,
+"I Tried "+topic+" For 7 Days",
+"Why Everyone Is Talking About "+topic,
+"The Beginner Guide To "+topic
+]
+
+document.getElementById("titleResult").innerText =
+titles[Math.floor(Math.random()*titles.length)]
+
+}
+
+function generateBio(){
+
+let text=document.getElementById("bioInput").value
+
+let bios=[
+"Just a "+text+" chasing big dreams.",
+text+" | Hustle | Growth",
+"Living life as a "+text,
+text+" with big energy ⚡",
+text+" building something great."
+]
+
+document.getElementById("bioResult").innerText =
+bios[Math.floor(Math.random()*bios.length)]
+
+}
+
+function generateUsername(){
+
+let words1=["Shadow","Nova","Phantom","Blaze","Cyber","Ghost"]
+let words2=["Hunter","Sniper","Knight","Rider","Player","Legend"]
+
+let num=Math.floor(Math.random()*999)
+
+let name=
+words1[Math.floor(Math.random()*words1.length)] +
+words2[Math.floor(Math.random()*words2.length)] +
+num
+
+document.getElementById("userResult").innerText=name
+
+}
+
+function generateTags(){
+
+let topic=document.getElementById("tagInput").value
+
+let tags=[
+"#"+topic,
+"#"+topic+"tips",
+"#"+topic+"daily",
+"#"+topic+"community",
+"#"+topic+"world"
+]
+
+document.getElementById("tagResult").innerText=tags.join(" ")
+
+}
+
+function storyIdea(){
+
+let characters=["a hacker","a lost astronaut","a detective","a gamer","an AI robot"]
+let places=["in space","in a haunted house","inside a virtual game","in a cyberpunk city"]
+let problems=["discovers a secret","must solve a mystery","finds a hidden power","is trapped in a simulation"]
+
+let story=
+characters[Math.floor(Math.random()*characters.length)]+" "+
+places[Math.floor(Math.random()*places.length)]+" "+
+problems[Math.floor(Math.random()*problems.length)]
+
+document.getElementById("storyResult").innerText=story
+
+}
+
+</script>
+
+</body>
+</html>
